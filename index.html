@@ -123,15 +123,26 @@ button,.btn{font-family:'Patrick Hand',cursive;cursor:pointer;border-radius:0;te
   <p id="msg">Your person is hiding in this hat. Give it a shake!</p>
   <div class="hatwrap">
     <svg class="hat" id="hat" viewBox="0 0 200 190" aria-hidden="true">
-      <path d="M38 132 C46 78 78 32 128 26 C156 23 176 40 172 70 C168 92 150 96 148 80 C146 66 132 60 118 74 C100 92 140 112 150 132Z" fill="#c0392b" stroke="#3b2a20" stroke-width="4" stroke-linejoin="round"/>
-      <path d="M66 112 C78 96 90 92 98 100" fill="none" stroke="#9b1d20" stroke-width="4" stroke-linecap="round"/>
-      <circle cx="166" cy="80" r="17" fill="#fff" stroke="#3b2a20" stroke-width="4"/>
-      <path d="M26 132 Q100 118 174 132 Q182 150 172 164 Q100 150 28 164 Q18 150 26 132Z" fill="#fff" stroke="#3b2a20" stroke-width="4" stroke-linejoin="round"/>
-      <circle cx="50" cy="146" r="3" fill="#e7d9b8"/><circle cx="90" cy="142" r="3" fill="#e7d9b8"/><circle cx="130" cy="144" r="3" fill="#e7d9b8"/><circle cx="156" cy="150" r="3" fill="#e7d9b8"/>
+      <path d="M44 132 C40 86 66 44 108 32 C138 24 164 32 174 54 C180 68 180 84 174 98 C166 86 158 76 148 72 C152 92 158 112 160 132Z" fill="#d23b33" stroke="#3b2a20" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M148 72 C152 92 158 112 160 132 L142 132 C140 108 138 88 134 74 C140 70 144 70 148 72Z" fill="#a8282a"/>
+      <path d="M70 70 C80 52 96 42 112 38" fill="none" stroke="#f08a7e" stroke-width="6" stroke-linecap="round"/>
+      <path d="M58 104 C60 96 62 90 66 84" fill="none" stroke="#f08a7e" stroke-width="5" stroke-linecap="round"/>
+      <g fill="#fff" stroke="#3b2a20" stroke-width="4" stroke-linejoin="round">
+        <path d="M162 100 C156 90 164 80 172 84 C176 74 190 78 188 88 C198 92 194 106 184 106 C182 116 168 116 166 108 C156 110 154 100 162 100Z"/>
+        <path d="M22 140 C18 128 30 122 38 128 C42 118 58 118 60 126 C66 116 82 118 84 126 C90 116 106 118 108 126 C114 116 130 118 132 126 C138 116 154 118 156 126 C162 118 178 122 176 134 C186 138 184 154 174 154 C172 164 158 166 152 158 C146 166 132 166 128 158 C122 166 108 166 104 158 C98 166 84 166 80 158 C74 166 60 166 56 158 C48 166 34 164 34 154 C22 156 16 144 22 140Z"/>
+      </g>
+      <g fill="none" stroke="#e7d9b8" stroke-width="3" stroke-linecap="round"><path d="M40 146 q6 -4 12 0"/><path d="M92 144 q6 -4 12 0"/><path d="M138 146 q6 -4 12 0"/><path d="M172 94 q4 -3 8 0"/></g>
+      <g stroke="#3b2a20" stroke-width="3" stroke-linejoin="round">
+        <path d="M40 128 C30 118 34 104 46 104 C48 110 52 110 54 108 C58 116 52 124 40 128Z" fill="#2f7d4f"/>
+        <path d="M44 128 C54 116 68 118 70 128 C64 130 62 134 64 138 C56 140 48 136 44 128Z" fill="#3c9a5f"/>
+        <circle cx="44" cy="124" r="5.5" fill="#c0392b"/><circle cx="52" cy="128" r="5.5" fill="#e04a3a"/>
+      </g>
+      <circle cx="42" cy="122" r="1.6" fill="#fff"/><circle cx="50" cy="126" r="1.6" fill="#fff"/>
     </svg>
     <span class="puff" style="left:6px;top:20px">*</span><span class="puff" style="right:10px;top:4px;animation-delay:.3s">*</span><span class="puff" style="left:40px;top:-6px;animation-delay:.6s">*</span>
   </div>
   <button class="go" id="revealBtn" onclick="reveal()">Shake the hat!</button>
+  <input type="checkbox" switch id="hap" style="position:absolute;opacity:0;pointer-events:none;width:1px;height:1px" aria-hidden="true" tabindex="-1"><label for="hap" id="hapL" style="display:none"></label>
   <div id="result" class="hide">
     <div class="slip"><div class="big" id="recv"></div></div>
     <p><span class="stamp">$30 budget</span> <span class="stamp g" id="datePill"></span></p>
@@ -194,11 +205,17 @@ function fallback(t,done){const a=document.createElement('textarea');a.value=t;d
 
 /* ---------- reveal ---------- */
 let data=null;
+function buzz(){
+  if(navigator.vibrate){try{navigator.vibrate([60,40,60,40,60,40,60,40,60]);return}catch(e){}}
+  const l=document.getElementById('hapL');if(!l)return;
+  const tap=()=>{try{l.click()}catch(e){}};
+  tap();[180,360,540,720,900,1080,1260,1440,1620].forEach(t=>setTimeout(tap,t));
+}
 function reveal(){
   const btn=document.getElementById('revealBtn'),hat=document.getElementById('hat');
   btn.classList.add('hide');
   document.getElementById('msg').textContent='Shake shake shake...';
-  if(navigator.vibrate)try{navigator.vibrate([60,40,60,40,60,40,60])}catch(e){}
+  buzz();
   hat.classList.add('shake');
   loadWishlist();
   setTimeout(()=>{
