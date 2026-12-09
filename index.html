@@ -51,6 +51,18 @@ button,.btn{font-family:'Patrick Hand',cursive;cursor:pointer;border-radius:0;te
 .wiggle{animation:wig 2.4s ease-in-out infinite}
 @keyframes wig{0%,100%{transform:rotate(-1deg)}50%{transform:rotate(2deg)}}
 .hide{display:none}
+.hatwrap{position:relative;width:200px;height:190px;margin:4px auto 0}
+.hat{position:absolute;left:0;top:0;width:200px;height:190px;transform-origin:50% 90%}
+.hat.shake{animation:shake .18s ease-in-out 10 alternate}
+@keyframes shake{0%{transform:rotate(-14deg) translateX(-6px)}100%{transform:rotate(14deg) translateX(6px) translateY(-6px)}}
+.hat.done{animation:settle .5s ease-out}
+@keyframes settle{0%{transform:rotate(6deg)}60%{transform:rotate(-3deg)}100%{transform:rotate(0)}}
+.slip{position:relative;display:inline-block;background:#fff;border:2px solid var(--ink);padding:6px 22px 4px;box-shadow:4px 4px 0 rgba(0,0,0,.2);margin-top:-30px;animation:slipup .8s cubic-bezier(.3,1.5,.5,1)}
+@keyframes slipup{0%{transform:translateY(60px) scale(.4) rotate(0);opacity:0}100%{transform:translateY(0) scale(1) rotate(-3deg);opacity:1}}
+.slip .big{animation:none;margin:0}
+.puff{position:absolute;font-family:'Mountains of Christmas',cursive;font-weight:700;color:var(--gold);font-size:30px;opacity:0;pointer-events:none}
+.hat.shake ~ .puff{animation:puff 1.8s ease-out}
+@keyframes puff{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(-40px)}}
 .wish{text-align:left;margin-top:6px}
 .wish .q{font-size:17px;color:var(--mint);margin:14px 0 0}
 .wish .q::before{content:"\2605  ";color:var(--gold)}
@@ -91,10 +103,10 @@ button,.btn{font-family:'Patrick Hand',cursive;cursor:pointer;border-radius:0;te
   <button class="add" onclick="addName()">+ add someone</button>
   <label for="date">Gift exchange day</label>
   <input type="text" id="date" value="TBD">
-  <button class="go" onclick="draw()">Shake the hat!</button>
+  <button class="go" onclick="draw()">Make the secret links</button>
   <div id="err" class="err"></div>
   <div id="out"></div>
-  <p class="note">The names get shuffled right here on this phone and aren't saved anywhere, so nobody (not even you) sees the matches. Copy each link and text it to that person without opening it.</p>
+  <p class="note">Everyone's person gets picked secretly right here and saved inside their own link, so nobody (not even you) sees the matches. Copy each link and text it to that person without opening it. They'll get to shake the hat themselves!</p>
   <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSdd8ggV5T8TQ3QUWhndUCo3seh7r4Z0z2RdZkCgSb0vo0xxzw/viewform" target="_blank" rel="noopener">Wishlist form &rarr;</a>
 </div>
 
@@ -108,10 +120,20 @@ button,.btn{font-family:'Patrick Hand',cursive;cursor:pointer;border-radius:0;te
     <path d="M38 16 C26 2 14 8 22 14 C26 17 34 16 38 16 C42 16 50 17 54 14 C62 8 50 2 38 16Z" fill="#e9b949" stroke="#3b2a20" stroke-width="2" stroke-linejoin="round"/>
   </svg>
   <h1>Hi <span id="giver"></span>!</h1>
-  <p id="msg">Ready to find out who you're shopping for?</p>
-  <button class="go" id="revealBtn" onclick="reveal()">Open it!</button>
+  <p id="msg">Your person is hiding in this hat. Give it a shake!</p>
+  <div class="hatwrap">
+    <svg class="hat" id="hat" viewBox="0 0 200 190" aria-hidden="true">
+      <path d="M38 132 C46 78 78 32 128 26 C156 23 176 40 172 70 C168 92 150 96 148 80 C146 66 132 60 118 74 C100 92 140 112 150 132Z" fill="#c0392b" stroke="#3b2a20" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M66 112 C78 96 90 92 98 100" fill="none" stroke="#9b1d20" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="166" cy="80" r="17" fill="#fff" stroke="#3b2a20" stroke-width="4"/>
+      <path d="M26 132 Q100 118 174 132 Q182 150 172 164 Q100 150 28 164 Q18 150 26 132Z" fill="#fff" stroke="#3b2a20" stroke-width="4" stroke-linejoin="round"/>
+      <circle cx="50" cy="146" r="3" fill="#e7d9b8"/><circle cx="90" cy="142" r="3" fill="#e7d9b8"/><circle cx="130" cy="144" r="3" fill="#e7d9b8"/><circle cx="156" cy="150" r="3" fill="#e7d9b8"/>
+    </svg>
+    <span class="puff" style="left:6px;top:20px">*</span><span class="puff" style="right:10px;top:4px;animation-delay:.3s">*</span><span class="puff" style="left:40px;top:-6px;animation-delay:.6s">*</span>
+  </div>
+  <button class="go" id="revealBtn" onclick="reveal()">Shake the hat!</button>
   <div id="result" class="hide">
-    <div class="big" id="recv"></div>
+    <div class="slip"><div class="big" id="recv"></div></div>
     <p><span class="stamp">$30 budget</span> <span class="stamp g" id="datePill"></span></p>
     <p class="note">Shhh, it's a secret!</p>
     <h2 id="wishTitle">Their wishlist</h2>
@@ -173,10 +195,17 @@ function fallback(t,done){const a=document.createElement('textarea');a.value=t;d
 /* ---------- reveal ---------- */
 let data=null;
 function reveal(){
-  document.getElementById('revealBtn').classList.add('hide');
-  document.getElementById('msg').textContent="You're getting a gift for…";
-  document.getElementById('result').classList.remove('hide');
+  const btn=document.getElementById('revealBtn'),hat=document.getElementById('hat');
+  btn.classList.add('hide');
+  document.getElementById('msg').textContent='Shake shake shake...';
+  if(navigator.vibrate)try{navigator.vibrate([60,40,60,40,60,40,60])}catch(e){}
+  hat.classList.add('shake');
   loadWishlist();
+  setTimeout(()=>{
+    hat.classList.remove('shake');hat.classList.add('done');
+    document.getElementById('msg').textContent="You're getting a gift for...";
+    document.getElementById('result').classList.remove('hide');
+  },1900);
 }
 function parseCSV(t){const rows=[];let r=[],f='',q=false;
   for(let i=0;i<t.length;i++){const c=t[i];
