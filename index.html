@@ -5,73 +5,119 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Roa Secret Santa 2026</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@400;700&family=Patrick+Hand&display=swap" rel="stylesheet">
 <style>
-:root{--red:#7a1f2b;--red2:#5e1520;--green:#1f7a3a;--cream:#fffaf2;--ink:#2c2c2a;--muted:#6b6862;--gold:#e8b64c}
+:root{--pine:#1c3a2b;--pine2:#15301f;--red:#c0392b;--berry:#9b1d20;--paper:#fbf3df;--line:#e7d9b8;--ink:#3b2a20;--gold:#e9b949;--mint:#2f7d4f}
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%}
-body{font-family:'Fredoka',system-ui,sans-serif;background:var(--red);color:#fff;text-align:center;padding:24px 16px 60px;overflow-x:hidden}
+body{font-family:'Patrick Hand',cursive;font-size:19px;color:var(--ink);text-align:center;padding:0 16px 70px;overflow-x:hidden;
+  background:var(--pine);
+  background-image:radial-gradient(circle at 20% 30%,rgba(255,255,255,.07) 0 2px,transparent 3px),radial-gradient(circle at 70% 80%,rgba(255,255,255,.06) 0 2px,transparent 3px),radial-gradient(circle at 45% 60%,rgba(233,185,73,.12) 0 1.5px,transparent 2.5px);
+  background-size:90px 90px,130px 130px,70px 70px}
 #snow{position:fixed;inset:0;pointer-events:none;z-index:0}
-.card{position:relative;z-index:1;background:var(--cream);color:var(--ink);max-width:440px;margin:24px auto;padding:24px 20px;border-radius:22px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
-h1{font-weight:600;font-size:26px;color:var(--red);margin:6px 0 4px}
-h2{font-weight:500;font-size:18px;color:var(--red);margin:18px 0 8px}
-p{line-height:1.5}
-.tree{font-size:34px}
-.sub{color:var(--muted);font-size:14px;margin:0 0 14px}
-.pill{display:inline-block;background:#f6e7c8;color:#6b4a0c;border-radius:999px;padding:4px 12px;font-size:14px;margin:2px}
-input[type=text]{font:inherit;font-size:16px;padding:10px 12px;margin:5px 0;width:100%;border-radius:10px;border:1.5px solid #e2ddd3;background:#fff;color:var(--ink)}
-button{font:inherit;cursor:pointer;border:0;border-radius:12px}
-.go{background:var(--green);color:#fff;font-size:18px;font-weight:500;padding:13px 24px;margin:12px 4px 4px}
-.go:active{transform:scale(.97)}
-.ghost{background:#fff;color:var(--red);border:1.5px solid var(--red);padding:7px 12px;font-size:14px}
-.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-top:1px solid #eee6d8;text-align:left;font-size:16px}
-.err{color:#a32d2d;font-size:14px;min-height:18px}
-.note{font-size:13px;color:var(--muted)}
-.big{font-size:38px;font-weight:600;color:var(--red);margin:6px 0 2px;animation:pop .6s ease}
-@keyframes pop{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.1)}100%{transform:scale(1);opacity:1}}
+.garland{position:relative;z-index:1;display:block;width:100%;max-width:520px;height:70px;margin:0 auto -6px}
+.tag{position:relative;z-index:1;max-width:430px;margin:26px auto;padding:34px 26px 28px;background:var(--paper);
+  background-image:repeating-linear-gradient(var(--paper) 0 33px,var(--line) 33px 34px);
+  border:10px solid transparent;border-image:repeating-linear-gradient(45deg,var(--red) 0 12px,#fff 12px 24px) 10;
+  transform:rotate(-1.2deg);box-shadow:6px 8px 0 rgba(0,0,0,.25)}
+.tag.right{transform:rotate(1deg)}
+.tape{position:absolute;top:-22px;width:92px;height:30px;background:rgba(233,185,73,.75);border-left:2px dashed rgba(255,255,255,.6);border-right:2px dashed rgba(255,255,255,.6)}
+.tape.l{left:-18px;transform:rotate(-24deg)}
+.tape.r{right:-18px;transform:rotate(20deg);background:rgba(47,125,79,.7)}
+h1{font-family:'Mountains of Christmas',cursive;font-weight:700;font-size:44px;line-height:1;color:var(--berry);margin:4px 0 6px;text-shadow:2px 2px 0 #f3d9a0}
+h2{font-family:'Mountains of Christmas',cursive;font-weight:700;font-size:30px;color:var(--mint);margin:22px 0 4px}
+p{line-height:1.45;margin:8px 0}
+.doodle{display:block;margin:0 auto 2px}
+.stamp{display:inline-block;border:2px dashed var(--berry);color:var(--berry);padding:2px 10px;margin:3px;transform:rotate(-2deg);font-size:18px;background:rgba(255,255,255,.5)}
+.stamp.g{border-color:var(--mint);color:var(--mint);transform:rotate(2deg)}
+label{display:block;text-align:left;font-size:18px;color:var(--mint);margin-top:16px}
+input[type=text]{font:inherit;font-size:21px;padding:4px 2px;margin:2px 0;width:100%;border:0;border-bottom:2px dotted var(--ink);background:transparent;color:var(--ink);outline:none;border-radius:0}
+input[type=text]:focus{border-bottom:2px solid var(--red)}
+button,.btn{font-family:'Patrick Hand',cursive;cursor:pointer;border-radius:0;text-decoration:none;display:inline-block}
+.go{background:var(--red);color:#fff;font-size:24px;padding:10px 26px;margin:18px 4px 6px;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);transform:rotate(-1deg)}
+.go:hover{background:var(--berry)}
+.go:active{transform:translate(4px,4px) rotate(-1deg);box-shadow:1px 1px 0 var(--ink)}
+.small{background:#fff;color:var(--ink);font-size:18px;padding:4px 12px;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.small:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.add{background:none;border:0;color:var(--mint);font-size:19px;margin-top:6px;text-decoration:underline wavy}
+.btn{margin-top:20px;background:var(--mint);color:#fff;font-size:21px;padding:8px 18px;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);transform:rotate(1deg)}
+.btn:active{transform:translate(3px,3px) rotate(1deg);box-shadow:1px 1px 0 var(--ink)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;text-align:left;font-size:22px}
+.err{color:var(--red);font-size:18px;min-height:22px}
+.note{font-size:17px;color:#6d5a48}
+.big{font-family:'Mountains of Christmas',cursive;font-weight:700;font-size:62px;line-height:1.05;color:var(--red);margin:6px 0 4px;text-shadow:3px 3px 0 #f3d9a0;animation:pop .7s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{0%{transform:scale(.2) rotate(-20deg);opacity:0}100%{transform:scale(1) rotate(-3deg);opacity:1}}
+.wiggle{animation:wig 2.4s ease-in-out infinite}
+@keyframes wig{0%,100%{transform:rotate(-1deg)}50%{transform:rotate(2deg)}}
 .hide{display:none}
-.wish{text-align:left;margin-top:8px}
-.wish .q{font-size:13px;color:var(--muted);margin:12px 0 2px}
-.wish .a{font-size:16px;white-space:pre-wrap;word-break:break-word}
-.wish a{color:var(--green)}
-.formlink{display:inline-block;margin-top:14px;background:var(--red);color:#fff;text-decoration:none;padding:11px 18px;border-radius:12px;font-weight:500}
-label{display:block;text-align:left;font-size:14px;color:var(--muted);margin-top:10px}
+.wish{text-align:left;margin-top:6px}
+.wish .q{font-size:17px;color:var(--mint);margin:14px 0 0}
+.wish .q::before{content:"\2605  ";color:var(--gold)}
+.wish .a{font-size:21px;white-space:pre-wrap;word-break:break-word}
+.wish a{color:var(--red)}
+@media (max-width:420px){h1{font-size:38px}.big{font-size:52px}.tag{padding:30px 18px 24px}}
 </style>
 </head>
 <body>
 <canvas id="snow" aria-hidden="true"></canvas>
 
+<svg class="garland" viewBox="0 0 520 70" aria-hidden="true">
+  <path d="M0 10 Q65 48 130 18 T260 18 T390 18 T520 10" fill="none" stroke="#0f2418" stroke-width="3"/>
+  <g stroke="#0f2418" stroke-width="2">
+    <g transform="translate(40 28) rotate(-10)"><rect x="-4" y="-4" width="8" height="7" fill="#8a7a5a"/><path d="M0 3 C-11 14 -9 30 0 32 C9 30 11 14 0 3Z" fill="#c0392b"/></g>
+    <g transform="translate(95 36) rotate(8)"><rect x="-4" y="-4" width="8" height="7" fill="#8a7a5a"/><path d="M0 3 C-11 14 -9 30 0 32 C9 30 11 14 0 3Z" fill="#e9b949"/></g>
+    <g transform="translate(160 26) rotate(-6)"><rect x="-4" y="-4" width="8" height="7" fill="#8a7a5a"/><path d="M0 3 C-11 14 -9 30 0 32 C9 30 11 14 0 3Z" fill="#4fa3c7"/></g>
+    <g transform="translate(222 30) rotate(10)"><rect x="-4" y="-4" width="8" height="7" fill="#8a7a5a"/><path d="M0 3 C-11 14 -9 30 0 32 C9 30 11 14 0 3Z" fill="#2f7d4f"/></g>
+    <g transform="translate(290 28) rotate(-8)"><rect x="-4" y="-4" width="8" height="7" fill="#8a7a5a"/><path d="M0 3 C-11 14 -9 30 0 32 C9 30 11 14 0 3Z" fill="#c0392b"/></g>
+    <g transform="translate(352 32) rotate(6)"><rect x="-4" y="-4" width="8" height="7" fill="#8a7a5a"/><path d="M0 3 C-11 14 -9 30 0 32 C9 30 11 14 0 3Z" fill="#d66fa8"/></g>
+    <g transform="translate(418 27) rotate(-10)"><rect x="-4" y="-4" width="8" height="7" fill="#8a7a5a"/><path d="M0 3 C-11 14 -9 30 0 32 C9 30 11 14 0 3Z" fill="#e9b949"/></g>
+    <g transform="translate(478 22) rotate(8)"><rect x="-4" y="-4" width="8" height="7" fill="#8a7a5a"/><path d="M0 3 C-11 14 -9 30 0 32 C9 30 11 14 0 3Z" fill="#4fa3c7"/></g>
+  </g>
+</svg>
+
 <!-- Organiser page -->
-<div id="admin" class="card hide">
-  <div class="tree">🎄</div>
-  <h1>Roa Secret Santa 2026</h1>
-  <p class="sub">Budget: <b>$30</b></p>
+<div id="admin" class="tag hide">
+  <span class="tape l"></span><span class="tape r"></span>
+  <svg class="doodle wiggle" width="70" height="64" viewBox="0 0 70 64" aria-hidden="true">
+    <path d="M35 4 L39 12 L48 13 L41 19 L43 28 L35 23 L27 28 L29 19 L22 13 L31 12Z" fill="#e9b949" stroke="#3b2a20" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M35 22 L18 42 H27 L12 58 H58 L43 42 H52Z" fill="#2f7d4f" stroke="#3b2a20" stroke-width="2.5" stroke-linejoin="round"/>
+    <circle cx="28" cy="48" r="3" fill="#c0392b"/><circle cx="42" cy="52" r="3" fill="#4fa3c7"/><circle cx="36" cy="38" r="2.5" fill="#d66fa8"/>
+  </svg>
+  <h1>Roa Family<br>Secret Santa</h1>
+  <p><span class="stamp">$30 budget</span> <span class="stamp g">2026</span></p>
   <label>Who's playing?</label>
   <div id="names"></div>
-  <button class="ghost" onclick="addName()">+ Add person</button>
-  <label for="date">Gift exchange date</label>
+  <button class="add" onclick="addName()">+ add someone</button>
+  <label for="date">Gift exchange day</label>
   <input type="text" id="date" value="TBD">
-  <button class="go" onclick="draw()">🎁 Draw names</button>
+  <button class="go" onclick="draw()">Shake the hat!</button>
   <div id="err" class="err"></div>
   <div id="out"></div>
-  <p class="note">The draw happens right here on this phone and isn't saved anywhere, so nobody (not even you) sees the matches. Copy each link and text it to that person <b>without opening it</b>.</p>
-  <a class="formlink" href="https://docs.google.com/forms/d/e/1FAIpQLSdd8ggV5T8TQ3QUWhndUCo3seh7r4Z0z2RdZkCgSb0vo0xxzw/viewform" target="_blank" rel="noopener">📝 Wishlist form</a>
+  <p class="note">The names get shuffled right here on this phone and aren't saved anywhere, so nobody (not even you) sees the matches. Copy each link and text it to that person without opening it.</p>
+  <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSdd8ggV5T8TQ3QUWhndUCo3seh7r4Z0z2RdZkCgSb0vo0xxzw/viewform" target="_blank" rel="noopener">Wishlist form &rarr;</a>
 </div>
 
 <!-- Reveal page -->
-<div id="reveal" class="card hide">
-  <div class="tree">🎅</div>
+<div id="reveal" class="tag right hide">
+  <span class="tape l"></span><span class="tape r"></span>
+  <svg class="doodle wiggle" width="76" height="60" viewBox="0 0 76 60" aria-hidden="true">
+    <rect x="10" y="24" width="56" height="32" fill="#c0392b" stroke="#3b2a20" stroke-width="2.5"/>
+    <rect x="6" y="16" width="64" height="10" fill="#e04a3a" stroke="#3b2a20" stroke-width="2.5"/>
+    <rect x="33" y="16" width="10" height="40" fill="#e9b949" stroke="#3b2a20" stroke-width="2"/>
+    <path d="M38 16 C26 2 14 8 22 14 C26 17 34 16 38 16 C42 16 50 17 54 14 C62 8 50 2 38 16Z" fill="#e9b949" stroke="#3b2a20" stroke-width="2" stroke-linejoin="round"/>
+  </svg>
   <h1>Hi <span id="giver"></span>!</h1>
-  <p id="msg">Ready to see who you're shopping for?</p>
-  <button class="go" id="revealBtn" onclick="reveal()">Reveal 🎁</button>
+  <p id="msg">Ready to find out who you're shopping for?</p>
+  <button class="go" id="revealBtn" onclick="reveal()">Open it!</button>
   <div id="result" class="hide">
     <div class="big" id="recv"></div>
-    <p><span class="pill">💸 Budget: $30</span> <span class="pill" id="datePill"></span></p>
-    <p class="sub">Shh, keep it a secret! 🤫</p>
+    <p><span class="stamp">$30 budget</span> <span class="stamp g" id="datePill"></span></p>
+    <p class="note">Shhh, it's a secret!</p>
     <h2 id="wishTitle">Their wishlist</h2>
-    <div id="wish" class="wish"><p class="note">Loading their wishlist…</p></div>
+    <div id="wish" class="wish"><p class="note">Fetching their list from the North Pole...</p></div>
   </div>
-  <a class="formlink" href="https://docs.google.com/forms/d/e/1FAIpQLSdd8ggV5T8TQ3QUWhndUCo3seh7r4Z0z2RdZkCgSb0vo0xxzw/viewform" target="_blank" rel="noopener">📝 Fill out your own wishlist</a>
+  <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSdd8ggV5T8TQ3QUWhndUCo3seh7r4Z0z2RdZkCgSb0vo0xxzw/viewform" target="_blank" rel="noopener">Fill out your own wishlist &rarr;</a>
 </div>
 
 <script>
@@ -86,7 +132,7 @@ const DEFAULT_NAMES = ["Lupita","Alexandra","Victor","Steven"];
   for(let i=0;i<70;i++)f.push({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*3,s:.4+Math.random()*1.1,d:Math.random()*6});
   (function tick(){x.clearRect(0,0,W,H);x.fillStyle='rgba(255,255,255,.85)';
     f.forEach(p=>{p.y+=p.s;p.d+=.01;p.x+=Math.sin(p.d)*.5;if(p.y>H){p.y=-5;p.x=Math.random()*W}
-      x.beginPath();x.arc(p.x,p.y,p.r,0,Math.PI*2);x.fill()});
+      x.save();x.translate(p.x,p.y);x.rotate(p.d);x.strokeStyle='rgba(255,255,255,.85)';x.lineWidth=1.2;for(let k=0;k<3;k++){x.rotate(Math.PI/3);x.beginPath();x.moveTo(-p.r*1.6,0);x.lineTo(p.r*1.6,0);x.stroke()}x.restore()});
     requestAnimationFrame(tick)})();
 })();
 
@@ -107,19 +153,19 @@ function draw(){
   const order=shuffle([...names]);
   const date=document.getElementById('date').value.trim()||'TBD';
   const base=location.href.split('#')[0];
-  const out=document.getElementById('out');out.innerHTML='<h2>Secret links 🔒</h2>';
+  const out=document.getElementById('out');out.innerHTML='<h2>Secret links</h2>';
   names.forEach(g=>{
     const r=order[(order.indexOf(g)+1)%order.length];
     const url=base+'#'+enc({g:g,r:r,d:date});
     const row=document.createElement('div');row.className='row';
     const s=document.createElement('span');s.textContent=g;
-    const b=document.createElement('button');b.className='ghost';b.textContent='Copy link';
+    const b=document.createElement('button');b.className='small';b.textContent='Copy link';
     b.onclick=()=>copy(url,b);
     row.append(s,b);out.appendChild(row);
   });
 }
 function copy(t,b){
-  const done=()=>{b.textContent='Copied ✓'};
+  const done=()=>{b.textContent='Copied!'};
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,()=>fallback(t,done))}else fallback(t,done);
 }
 function fallback(t,done){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){prompt('Copy this link:',t)}a.remove()}
@@ -155,7 +201,7 @@ async function loadWishlist(){
     const nameCol=head.findIndex(h=>/name/i.test(h));
     const mine=rows.slice(1).filter(r=>(r[nameCol]||'').trim().toLowerCase()===who.toLowerCase());
     box.innerHTML='';
-    if(!mine.length){box.innerHTML='<p class="note">'+esc(who)+" hasn't filled out their wishlist yet. Check back later! ✨</p>";return}
+    if(!mine.length){box.innerHTML='<p class="note">'+esc(who)+" hasn't filled out their wishlist yet. Check back later!</p>";return}
     const row=mine[mine.length-1]; // newest answer wins
     let shown=0;
     head.forEach((h,i)=>{
@@ -165,7 +211,7 @@ async function loadWishlist(){
       const a=document.createElement('div');a.className='a';linkify(a,v);
       box.append(q,a);shown++;
     });
-    if(!shown)box.innerHTML='<p class="note">'+esc(who)+' left everything blank. Surprise them! 🎉</p>';
+    if(!shown)box.innerHTML='<p class="note">'+esc(who)+' left everything blank. Surprise them!</p>';
   }catch(e){box.innerHTML='<p class="note">Couldn\'t load the wishlist right now. Try refreshing in a bit.</p>'}
 }
 function esc(s){const d=document.createElement('div');d.textContent=s;return d.innerHTML}
@@ -175,10 +221,10 @@ if(location.hash.length>1){
   try{
     data=dec(location.hash.slice(1));
     document.getElementById('giver').textContent=data.g;
-    document.getElementById('recv').textContent=data.r+' 🎁';
-    document.getElementById('datePill').textContent='📅 Exchange: '+(data.d||'TBD');
+    document.getElementById('recv').textContent=data.r;
+    document.getElementById('datePill').textContent='Exchange: '+(data.d||'TBD');
     document.getElementById('reveal').classList.remove('hide');
-  }catch(e){document.body.insertAdjacentHTML('beforeend','<div class="card"><h1>Hmm 🤔</h1><p>That link looks broken. Ask Lupita for a fresh one!</p></div>')}
+  }catch(e){document.body.insertAdjacentHTML('beforeend','<div class="tag"><h1>Uh oh!</h1><p>That link looks broken. Ask Lupita for a fresh one!</p></div>')}
 }else{
   DEFAULT_NAMES.forEach(addName);
   document.getElementById('admin').classList.remove('hide');
