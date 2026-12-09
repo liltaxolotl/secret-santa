@@ -6,7 +6,7 @@
 <title>Roa Secret Santa 2026</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@400;700&family=Patrick+Hand&family=UnifrakturMaguntia&family=Homemade+Apple&family=IM+Fell+English:ital@1&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@400;700&family=Patrick+Hand&family=UnifrakturMaguntia&family=Kalam:wght@400;700&family=IM+Fell+English:ital@1&family=Pinyon+Script&display=swap" rel="stylesheet">
 <style>
 :root{--pine:#1c3a2b;--pine2:#15301f;--red:#c0392b;--berry:#9b1d20;--paper:#fbf3df;--line:#e7d9b8;--ink:#3b2a20;--gold:#e9b949;--mint:#2f7d4f}
 *{box-sizing:border-box}
@@ -92,12 +92,12 @@ button,.btn{font-family:'Patrick Hand',cursive;cursor:pointer;border-radius:0;te
 .santalist .seal{position:absolute;right:12px;top:12px;width:74px;height:74px}
 .wish .santalist .q{font-family:'IM Fell English',serif;font-style:italic;font-size:16px;color:#7a5326;margin:14px 0 0}
 .wish .santalist .q::before{content:"\2713  ";font-style:normal;color:#a01d22;font-weight:700}
-.wish .santalist .a{font-family:'Homemade Apple',cursive;font-size:17px;line-height:1.7;color:#2c1a0c;padding-left:18px}
+.wish .santalist .a{font-family:'Kalam',cursive;font-size:21px;line-height:1.35;color:#2c1a0c;padding-left:18px}
 .wish .santalist .a a{color:#a01d22}
 .santalist .sign{font-family:'Pinyon Script',cursive;font-size:44px;color:#a01d22;text-align:right;margin:18px 6px 0;transform:rotate(-6deg)}
 .santalist .addr{font-family:'IM Fell English',serif;font-size:12px;letter-spacing:2px;color:#7a5326;text-align:right;margin:0 6px}
 .botroll{display:block;margin:-4px auto 0;overflow:visible}
-.listbtn.open .hint{display:none}
+.listbtn.open{display:none}
 .wish .q{font-size:17px;color:var(--mint);margin:14px 0 0}
 .wish .q::before{content:"\2605  ";color:var(--gold)}
 .wish .a{font-size:21px;white-space:pre-wrap;word-break:break-word}
@@ -335,7 +335,7 @@ async function loadWishlist(){
       list.appendChild(parch);
       const bot=document.createElement('div');bot.innerHTML=ROLL.replace('<svg','<svg class="botroll"');bot.style.display='none';
       btn.onclick=()=>{const open=!btn.classList.contains('open');btn.classList.toggle('open',open);btn.setAttribute('aria-expanded',open);
-        list.style.maxHeight=open?list.scrollHeight+'px':'0';bot.style.display=open?'block':'none'};
+        list.style.maxHeight=open?list.scrollHeight+'px':'0';bot.style.display='none'};
       box.append(btn,list,bot);
     }
   }catch(e){box.innerHTML='<p class="note">Couldn\'t load the wishlist right now. Try refreshing in a bit.</p>'}
