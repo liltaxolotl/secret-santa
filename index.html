@@ -60,6 +60,17 @@ button,.btn{font-family:'Patrick Hand',cursive;cursor:pointer;border-radius:0;te
 .slip{position:relative;display:inline-block;background:#fff;border:2px solid var(--ink);padding:6px 22px 4px;box-shadow:4px 4px 0 rgba(0,0,0,.2);margin-top:-30px;animation:slipup .8s cubic-bezier(.3,1.5,.5,1)}
 @keyframes slipup{0%{transform:translateY(60px) scale(.4) rotate(0);opacity:0}100%{transform:translateY(0) scale(1) rotate(-3deg);opacity:1}}
 .slip .big{animation:none;margin:0}
+.slip.worn{margin:96px 0 6px}
+.hat.onTag{left:auto;right:-72px;top:-116px;transform:scale(.56) rotate(24deg);transform-origin:50% 50%;animation:plop .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes plop{0%{transform:translateY(-120px) scale(.56) rotate(-30deg);opacity:0}100%{transform:scale(.56) rotate(24deg);opacity:1}}
+.giftbtn{background:none;border:0;padding:0;margin:6px auto 0;display:block;cursor:pointer;animation:giftwig 1.6s ease-in-out infinite}
+@keyframes giftwig{0%,100%{transform:rotate(-4deg)}25%{transform:rotate(5deg) scale(1.04)}50%{transform:rotate(-3deg)}75%{transform:rotate(4deg) scale(1.03)}}
+.giftbtn .lid{transition:transform .5s cubic-bezier(.3,1.6,.5,1);transform-origin:50% 100%}
+.giftbtn.open{animation:none}
+.giftbtn.open .lid{transform:translate(18px,-46px) rotate(28deg)}
+.tapme{font-size:22px;color:var(--mint);margin-top:2px}
+.fadeout{animation:fadeout .45s ease forwards}
+@keyframes fadeout{to{opacity:0;transform:scale(.92) rotate(-3deg)}}
 .puff{position:absolute;font-family:'Mountains of Christmas',cursive;font-weight:700;color:var(--gold);font-size:30px;opacity:0;pointer-events:none}
 .hat.shake ~ .puff{animation:puff 1.8s ease-out}
 @keyframes puff{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(-40px)}}
@@ -110,16 +121,38 @@ button,.btn{font-family:'Patrick Hand',cursive;cursor:pointer;border-radius:0;te
   <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSdd8ggV5T8TQ3QUWhndUCo3seh7r4Z0z2RdZkCgSb0vo0xxzw/viewform" target="_blank" rel="noopener">Wishlist form &rarr;</a>
 </div>
 
+<!-- Welcome page (from a personal link) -->
+<div id="welcome" class="tag hide">
+  <span class="tape l"></span><span class="tape r"></span>
+  <svg class="doodle wiggle" width="70" height="64" viewBox="0 0 70 64" aria-hidden="true">
+    <path d="M35 4 L39 12 L48 13 L41 19 L43 28 L35 23 L27 28 L29 19 L22 13 L31 12Z" fill="#e9b949" stroke="#3b2a20" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M35 22 L18 42 H27 L12 58 H58 L43 42 H52Z" fill="#2f7d4f" stroke="#3b2a20" stroke-width="2.5" stroke-linejoin="round"/>
+    <circle cx="28" cy="48" r="3" fill="#c0392b"/><circle cx="42" cy="52" r="3" fill="#4fa3c7"/><circle cx="36" cy="38" r="2.5" fill="#d66fa8"/>
+  </svg>
+  <h1>Roa Family<br>Secret Santa</h1>
+  <p><span class="stamp">$30 budget</span> <span class="stamp g" id="wDate"></span></p>
+  <h2>Hi <span id="wName"></span>!</h2>
+  <p>Santa left something under the tree for you...</p>
+  <button class="giftbtn" id="giftBtn" onclick="openGift()" aria-label="Open your present">
+    <svg width="170" height="160" viewBox="0 0 170 160" aria-hidden="true">
+      <rect x="26" y="66" width="118" height="84" fill="#c0392b" stroke="#3b2a20" stroke-width="4"/>
+      <rect x="74" y="66" width="22" height="84" fill="#e9b949" stroke="#3b2a20" stroke-width="3"/>
+      <path d="M40 90 l8 -4 M110 118 l8 -4 M44 128 l6 4" stroke="#9b1d20" stroke-width="4" stroke-linecap="round"/>
+      <g class="lid">
+        <rect x="16" y="44" width="138" height="24" fill="#e04a3a" stroke="#3b2a20" stroke-width="4"/>
+        <rect x="74" y="44" width="22" height="24" fill="#e9b949" stroke="#3b2a20" stroke-width="3"/>
+        <path d="M85 44 C62 8 34 18 48 34 C56 42 76 44 85 44 C94 44 114 42 122 34 C136 18 108 8 85 44Z" fill="#e9b949" stroke="#3b2a20" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M85 44 C80 30 66 24 60 30" fill="none" stroke="#c99a2e" stroke-width="3" stroke-linecap="round"/>
+      </g>
+    </svg>
+  </button>
+  <p class="tapme">tap the present!</p>
+</div>
+
 <!-- Reveal page -->
 <div id="reveal" class="tag right hide">
   <span class="tape l"></span><span class="tape r"></span>
-  <svg class="doodle wiggle" width="76" height="60" viewBox="0 0 76 60" aria-hidden="true">
-    <rect x="10" y="24" width="56" height="32" fill="#c0392b" stroke="#3b2a20" stroke-width="2.5"/>
-    <rect x="6" y="16" width="64" height="10" fill="#e04a3a" stroke="#3b2a20" stroke-width="2.5"/>
-    <rect x="33" y="16" width="10" height="40" fill="#e9b949" stroke="#3b2a20" stroke-width="2"/>
-    <path d="M38 16 C26 2 14 8 22 14 C26 17 34 16 38 16 C42 16 50 17 54 14 C62 8 50 2 38 16Z" fill="#e9b949" stroke="#3b2a20" stroke-width="2" stroke-linejoin="round"/>
-  </svg>
-  <h1>Hi <span id="giver"></span>!</h1>
+    <h1>Hi <span id="giver"></span>!</h1>
   <p id="msg">Your person is hiding in this hat. Give it a shake!</p>
   <div class="hatwrap">
     <div class="hat" id="hat">
@@ -208,6 +241,13 @@ function buzz(){
   const tap=()=>{try{l.click()}catch(e){}};
   tap();[180,360,540,720,900,1080,1260,1440,1620].forEach(t=>setTimeout(tap,t));
 }
+function openGift(){
+  const g=document.getElementById('giftBtn');if(g.classList.contains('open'))return;
+  g.classList.add('open');
+  setTimeout(()=>document.getElementById('welcome').classList.add('fadeout'),550);
+  setTimeout(()=>{document.getElementById('welcome').classList.add('hide');
+    const r=document.getElementById('reveal');r.classList.remove('hide');window.scrollTo(0,0)},1000);
+}
 function reveal(){
   const btn=document.getElementById('revealBtn'),hat=document.getElementById('hat');
   btn.classList.add('hide');
@@ -216,7 +256,9 @@ function reveal(){
   hat.classList.add('shake');
   loadWishlist();
   setTimeout(()=>{
-    hat.classList.remove('shake');hat.classList.add('done');
+    hat.classList.remove('shake');
+    const slip=document.querySelector('.slip');slip.classList.add('worn');slip.appendChild(hat);
+    hat.classList.add('onTag');document.querySelector('.hatwrap').classList.add('hide');
     document.getElementById('msg').textContent="You're getting a gift for...";
     document.getElementById('result').classList.remove('hide');
   },1900);
@@ -266,7 +308,9 @@ if(location.hash.length>1){
     document.getElementById('giver').textContent=data.g;
     document.getElementById('recv').textContent=data.r;
     document.getElementById('datePill').textContent='Exchange: '+(data.d||'TBD');
-    document.getElementById('reveal').classList.remove('hide');
+    document.getElementById('wName').textContent=data.g;
+    document.getElementById('wDate').textContent='Exchange: '+(data.d||'TBD');
+    document.getElementById('welcome').classList.remove('hide');
   }catch(e){document.body.insertAdjacentHTML('beforeend','<div class="tag"><h1>Uh oh!</h1><p>That link looks broken. Ask Lupita for a fresh one!</p></div>')}
 }else{
   DEFAULT_NAMES.forEach(addName);
