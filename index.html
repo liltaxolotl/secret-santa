@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roa Secret Santa 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--red:#7a1f2b;--red2:#5e1520;--green:#1f7a3a;--cream:#fffaf2;--ink:#2c2c2a;--muted:#6b6862;--gold:#e8b64c}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font-family:'Fredoka',system-ui,sans-serif;background:var(--red);color:#fff;text-align:center;padding:24px 16px 60px;overflow-x:hidden}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:0}
+.card{position:relative;z-index:1;background:var(--cream);color:var(--ink);max-width:440px;margin:24px auto;padding:24px 20px;border-radius:22px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+h1{font-weight:600;font-size:26px;color:var(--red);margin:6px 0 4px}
+h2{font-weight:500;font-size:18px;color:var(--red);margin:18px 0 8px}
+p{line-height:1.5}
+.tree{font-size:34px}
+.sub{color:var(--muted);font-size:14px;margin:0 0 14px}
+.pill{display:inline-block;background:#f6e7c8;color:#6b4a0c;border-radius:999px;padding:4px 12px;font-size:14px;margin:2px}
+input[type=text]{font:inherit;font-size:16px;padding:10px 12px;margin:5px 0;width:100%;border-radius:10px;border:1.5px solid #e2ddd3;background:#fff;color:var(--ink)}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px}
+.go{background:var(--green);color:#fff;font-size:18px;font-weight:500;padding:13px 24px;margin:12px 4px 4px}
+.go:active{transform:scale(.97)}
+.ghost{background:#fff;color:var(--red);border:1.5px solid var(--red);padding:7px 12px;font-size:14px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-top:1px solid #eee6d8;text-align:left;font-size:16px}
+.err{color:#a32d2d;font-size:14px;min-height:18px}
+.note{font-size:13px;color:var(--muted)}
+.big{font-size:38px;font-weight:600;color:var(--red);margin:6px 0 2px;animation:pop .6s ease}
+@keyframes pop{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.1)}100%{transform:scale(1);opacity:1}}
+.hide{display:none}
+.wish{text-align:left;margin-top:8px}
+.wish .q{font-size:13px;color:var(--muted);margin:12px 0 2px}
+.wish .a{font-size:16px;white-space:pre-wrap;word-break:break-word}
+.wish a{color:var(--green)}
+.formlink{display:inline-block;margin-top:14px;background:var(--red);color:#fff;text-decoration:none;padding:11px 18px;border-radius:12px;font-weight:500}
+label{display:block;text-align:left;font-size:14px;color:var(--muted);margin-top:10px}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<!-- Organiser page -->
+<div id="admin" class="card hide">
+  <div class="tree">🎄</div>
+  <h1>Roa Secret Santa 2026</h1>
+  <p class="sub">Budget: <b>$30</b></p>
+  <label>Who's playing?</label>
+  <div id="names"></div>
+  <button class="ghost" onclick="addName()">+ Add person</button>
+  <label for="date">Gift exchange date</label>
+  <input type="text" id="date" value="TBD">
+  <button class="go" onclick="draw()">🎁 Draw names</button>
+  <div id="err" class="err"></div>
+  <div id="out"></div>
+  <p class="note">The draw happens right here on this phone and isn't saved anywhere, so nobody (not even you) sees the matches. Copy each link and text it to that person <b>without opening it</b>.</p>
+  <a class="formlink" href="https://docs.google.com/forms/d/e/1FAIpQLSdd8ggV5T8TQ3QUWhndUCo3seh7r4Z0z2RdZkCgSb0vo0xxzw/viewform" target="_blank" rel="noopener">📝 Wishlist form</a>
+</div>
+
+<!-- Reveal page -->
+<div id="reveal" class="card hide">
+  <div class="tree">🎅</div>
+  <h1>Hi <span id="giver"></span>!</h1>
+  <p id="msg">Ready to see who you're shopping for?</p>
+  <button class="go" id="revealBtn" onclick="reveal()">Reveal 🎁</button>
+  <div id="result" class="hide">
+    <div class="big" id="recv"></div>
+    <p><span class="pill">💸 Budget: $30</span> <span class="pill" id="datePill"></span></p>
+    <p class="sub">Shh, keep it a secret! 🤫</p>
+    <h2 id="wishTitle">Their wishlist</h2>
+    <div id="wish" class="wish"><p class="note">Loading their wishlist…</p></div>
+  </div>
+  <a class="formlink" href="https://docs.google.com/forms/d/e/1FAIpQLSdd8ggV5T8TQ3QUWhndUCo3seh7r4Z0z2RdZkCgSb0vo0xxzw/viewform" target="_blank" rel="noopener">📝 Fill out your own wishlist</a>
+</div>
+
+<script>
+const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTCF6TkInN4TtLlCO2xK4KS-djZNddRjjdt0dpTrxANRwqFFcE7x-RvOXlbCAyrhmb2qLlv0-Hd8xB5/pub?output=csv";
+const DEFAULT_NAMES = ["Lupita","Alexandra","Victor","Steven"];
+
+/* ---------- snow ---------- */
+(function(){
+  const c=document.getElementById('snow'),x=c.getContext('2d');let W,H,f=[];
+  function size(){W=c.width=innerWidth;H=c.height=innerHeight}
+  size();addEventListener('resize',size);
+  for(let i=0;i<70;i++)f.push({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*3,s:.4+Math.random()*1.1,d:Math.random()*6});
+  (function tick(){x.clearRect(0,0,W,H);x.fillStyle='rgba(255,255,255,.85)';
+    f.forEach(p=>{p.y+=p.s;p.d+=.01;p.x+=Math.sin(p.d)*.5;if(p.y>H){p.y=-5;p.x=Math.random()*W}
+      x.beginPath();x.arc(p.x,p.y,p.r,0,Math.PI*2);x.fill()});
+    requestAnimationFrame(tick)})();
+})();
+
+/* ---------- link encoding (scrambled so names aren't readable in the URL) ---------- */
+function enc(o){return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).split('').reverse().join('').replace(/=/g,'')}
+function dec(s){s=s.split('').reverse().join('');while(s.length%4)s+='=';return JSON.parse(decodeURIComponent(escape(atob(s))))}
+
+/* ---------- organiser ---------- */
+function addName(v){const i=document.createElement('input');i.type='text';i.placeholder='Name';i.value=v||'';document.getElementById('names').appendChild(i)}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function draw(){
+  const names=[...document.querySelectorAll('#names input')].map(i=>i.value.trim()).filter(Boolean);
+  const err=document.getElementById('err');
+  if(names.length<3){err.textContent='Add at least 3 names first';return}
+  if(new Set(names.map(n=>n.toLowerCase())).size!==names.length){err.textContent='Two people have the same name';return}
+  err.textContent='';
+  // one big loop so nobody gets themselves and there are no little closed pairs
+  const order=shuffle([...names]);
+  const date=document.getElementById('date').value.trim()||'TBD';
+  const base=location.href.split('#')[0];
+  const out=document.getElementById('out');out.innerHTML='<h2>Secret links 🔒</h2>';
+  names.forEach(g=>{
+    const r=order[(order.indexOf(g)+1)%order.length];
+    const url=base+'#'+enc({g:g,r:r,d:date});
+    const row=document.createElement('div');row.className='row';
+    const s=document.createElement('span');s.textContent=g;
+    const b=document.createElement('button');b.className='ghost';b.textContent='Copy link';
+    b.onclick=()=>copy(url,b);
+    row.append(s,b);out.appendChild(row);
+  });
+}
+function copy(t,b){
+  const done=()=>{b.textContent='Copied ✓'};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,()=>fallback(t,done))}else fallback(t,done);
+}
+function fallback(t,done){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){prompt('Copy this link:',t)}a.remove()}
+
+/* ---------- reveal ---------- */
+let data=null;
+function reveal(){
+  document.getElementById('revealBtn').classList.add('hide');
+  document.getElementById('msg').textContent="You're getting a gift for…";
+  document.getElementById('result').classList.remove('hide');
+  loadWishlist();
+}
+function parseCSV(t){const rows=[];let r=[],f='',q=false;
+  for(let i=0;i<t.length;i++){const c=t[i];
+    if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}
+    else if(c=='"')q=true;else if(c==','){r.push(f);f=''}
+    else if(c=='\n'||c=='\r'){if(c=='\r'&&t[i+1]=='\n')i++;r.push(f);rows.push(r);r=[];f=''}
+    else f+=c}
+  if(f||r.length){r.push(f);rows.push(r)}return rows}
+function linkify(el,text){
+  text.split(/(https?:\/\/\S+)/g).forEach(part=>{
+    if(/^https?:\/\//.test(part)){const a=document.createElement('a');a.href=part;a.textContent=part;a.target='_blank';a.rel='noopener';el.appendChild(a)}
+    else el.appendChild(document.createTextNode(part))});
+}
+async function loadWishlist(){
+  const box=document.getElementById('wish');
+  const who=data.r;
+  try{
+    const res=await fetch(CSV_URL+(CSV_URL.includes('?')?'&':'?')+'t='+Date.now());
+    if(!res.ok)throw 0;
+    const rows=parseCSV(await res.text()).filter(r=>r.some(c=>c.trim()));
+    const head=rows[0]||[];
+    const nameCol=head.findIndex(h=>/name/i.test(h));
+    const mine=rows.slice(1).filter(r=>(r[nameCol]||'').trim().toLowerCase()===who.toLowerCase());
+    box.innerHTML='';
+    if(!mine.length){box.innerHTML='<p class="note">'+esc(who)+" hasn't filled out their wishlist yet. Check back later! ✨</p>";return}
+    const row=mine[mine.length-1]; // newest answer wins
+    let shown=0;
+    head.forEach((h,i)=>{
+      if(i===nameCol||/timestamp/i.test(h))return;
+      const v=(row[i]||'').trim();if(!v)return;
+      const q=document.createElement('div');q.className='q';q.textContent=h;
+      const a=document.createElement('div');a.className='a';linkify(a,v);
+      box.append(q,a);shown++;
+    });
+    if(!shown)box.innerHTML='<p class="note">'+esc(who)+' left everything blank. Surprise them! 🎉</p>';
+  }catch(e){box.innerHTML='<p class="note">Couldn\'t load the wishlist right now. Try refreshing in a bit.</p>'}
+}
+function esc(s){const d=document.createElement('div');d.textContent=s;return d.innerHTML}
+
+/* ---------- start ---------- */
+if(location.hash.length>1){
+  try{
+    data=dec(location.hash.slice(1));
+    document.getElementById('giver').textContent=data.g;
+    document.getElementById('recv').textContent=data.r+' 🎁';
+    document.getElementById('datePill').textContent='📅 Exchange: '+(data.d||'TBD');
+    document.getElementById('reveal').classList.remove('hide');
+  }catch(e){document.body.insertAdjacentHTML('beforeend','<div class="card"><h1>Hmm 🤔</h1><p>That link looks broken. Ask Lupita for a fresh one!</p></div>')}
+}else{
+  DEFAULT_NAMES.forEach(addName);
+  document.getElementById('admin').classList.remove('hide');
+}
+</script>
+</body>
+</html>
